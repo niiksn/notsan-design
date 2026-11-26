@@ -1,6 +1,6 @@
 {
   "name": "notsan-design",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Design System der NotSan Library – Clinical Precision (Tokens, Komponenten, Logo, Verhalten)",
   "private": true,
   "type": "module",

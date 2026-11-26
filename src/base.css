@@ -106,6 +106,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   ::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dim); }
 }
 
+/* hidden muss gegen display-Regeln von Komponenten gewinnen (until-found bleibt für die Seitensuche erhalten) */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
+
 /* Nur für Screenreader sichtbar */
 .sr-only {
   position: absolute !important;

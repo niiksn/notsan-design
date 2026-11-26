@@ -212,15 +212,46 @@
       <div class="form-group"><label class="label" for="f2">Befund</label><textarea class="textarea" id="f2" placeholder="Beobachtungen …"></textarea></div>
       <div class="form-group"><label class="label" for="f3">Fachgebiet</label><select class="select" id="f3"><option>Kardiologie</option><option>Neurologie</option></select></div>
     </div>
-    <p class="sub-label">Tags, Reiter, Ablauf, Tabelle</p>
+    <p class="sub-label">Tags, Ablauf, Tabelle</p>
     <div class="ds-row"><button class="topic-tag" aria-pressed="true">Kardiologie</button><button class="topic-tag" aria-pressed="false">Neurologie</button><button class="topic-tag" aria-pressed="false">Pädiatrie</button></div>
-    <div class="ns-tabs" role="tablist"><button class="ns-tab" role="tab" aria-selected="true">Erythrozyten</button><button class="ns-tab" role="tab" aria-selected="false">Leukozyten</button><button class="ns-tab" role="tab" aria-selected="false">Thrombozyten</button></div>
-    <div class="grid-2">
+    <div class="grid-2" style="margin-bottom:var(--space-6)">
       <ol class="ns-steps">
         <li><div class="ns-step-title">Gefäßreaktion</div><div class="ns-step-body">Sofortige Vasokonstriktion.</div></li>
         <li><div class="ns-step-title">Thrombozytenadhäsion</div><div class="ns-step-body">Über den von-Willebrand-Faktor.</div></li>
       </ol>
       <div class="ns-table-wrap"><table class="ns-table"><thead><tr><th>Phase</th><th>Ergebnis</th><th>Zeit</th></tr></thead><tbody><tr><td>Primär</td><td>Weißer Thrombus</td><td>1–3 Min</td></tr><tr><td>Sekundär</td><td>Roter Thrombus</td><td>3–10 Min</td></tr></tbody></table></div>
+    </div>
+    <p class="sub-label">Reiter (.ns-tabs) – Pfeiltasten, Pos1/Ende; Strg+F findet auch verborgene Inhalte</p>
+    <div class="ns-tabs" role="tablist" aria-label="Blutzellen">
+      <button class="ns-tab" role="tab" type="button" id="d-ery" aria-selected="true">Erythrozyten</button>
+      <button class="ns-tab" role="tab" type="button" id="d-leu" aria-selected="false">Leukozyten</button>
+      <button class="ns-tab" role="tab" type="button" id="d-thr" aria-selected="false">Thrombozyten</button>
+    </div>
+    <div class="ns-tabpanel" role="tabpanel" aria-labelledby="d-ery"><p>Kernlose, bikonkave Scheiben für den O₂-Transport.</p></div>
+    <div class="ns-tabpanel" role="tabpanel" aria-labelledby="d-leu" hidden><p>Kernhaltige Abwehrzellen: Granulozyten, Monozyten, Lymphozyten.</p></div>
+    <div class="ns-tabpanel" role="tabpanel" aria-labelledby="d-thr" hidden><p>Blutplättchen für die primäre Hämostase.</p></div>
+    <p class="sub-label" style="margin-top:var(--space-6)">Aufklappbar (.ns-accordion aus &lt;details&gt;)</p>
+    <div class="ns-accordion" role="group" aria-label="Beispiel" style="margin-bottom:var(--space-6)">
+      <details><summary>Was ist der Schockindex?</summary><div class="ns-accordion-inhalt"><p>Herzfrequenz geteilt durch systolischen Blutdruck.</p></div></details>
+      <details><summary>Ab wann ist er auffällig?</summary><div class="ns-accordion-inhalt"><p>Werte über 1 gelten als Hinweis auf einen Schock.</p></div></details>
+    </div>
+    <p class="sub-label">Steckbrief (.ns-steckbrief) und Dosierung (.ns-dosis)</p>
+    <div class="grid-2" style="margin-bottom:var(--space-6)">
+      <dl class="ns-steckbrief"><div><dt>Wirkstoffgruppe</dt><dd>Benzodiazepine</dd></div><div><dt>Applikation</dt><dd>i. v. · i. m. · nasal</dd></div><div class="ns-voll"><dt>Indikation</dt><dd>Krampfanfall, Sedierung</dd></div></dl>
+      <div class="ns-dosis"><div class="ns-dosis-titel">Dosierung laut SAA</div><p>Tabelle oder Text – immer mit Hinweis auf die gültigen Vorgaben.</p></div>
+    </div>
+    <p class="sub-label">Wissens-Check (.ns-quiz) und Quellen (.ns-quellen)</p>
+    <div class="grid-2">
+      <div class="ns-quiz">
+        <p class="ns-quiz-frage">Welche Zellen haben keinen Zellkern?</p>
+        <div class="ns-quiz-optionen">
+          <button class="ns-quiz-option" type="button">Lymphozyten</button>
+          <button class="ns-quiz-option" type="button" data-richtig>Erythrozyten</button>
+          <button class="ns-quiz-option" type="button">Monozyten</button>
+        </div>
+        <p class="ns-quiz-erklaerung" hidden>Reife Erythrozyten stoßen ihren Kern aus – mehr Platz für Hämoglobin.</p>
+      </div>
+      <ol class="ns-quellen"><li>Autor (Jahr): Titel. Verlag. <a href="https://example.org">Link</a></li><li>S2k-Leitlinie …</li></ol>
     </div>
   </section>
 

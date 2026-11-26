@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Vorlage „Medikament“ (NotSan Design). Neue Seite am einfachsten mit:
+     node tools/neue-seite.mjs --vorlage medikament --titel "Midazolam" --ziel ../MeinOrdner
+     Platzhalter {{…}} ersetzen, nicht benötigte Abschnitte löschen. -->
+<html lang="de"{{PALETTE}}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITEL}} — {{MARKE}}</title>
+  <meta name="description" content="{{BESCHREIBUNG}}">
+  <link rel="icon" href="{{DESIGN}}favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="{{DESIGN}}notsan-core.css">
+  <script src="{{DESIGN}}notsan.js" defer></script>
+  <style>
+    /* Nur seitenspezifische Ergänzungen – Farben, Abstände, Schriften immer über var(--…) */
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <a class="ns-logo" href="index.html" aria-label="{{MARKE}} – Startseite"><span class="ns-logo-text">{{MARKE_1}}<span> {{MARKE_2}}</span></span></a>
+  <ul class="nav-links">
+    <li><a href="#steckbrief">Steckbrief</a></li>
+    <li><a href="#wirkung">Wirkung</a></li>
+    <li><a href="#anwendung">Anwendung</a></li>
+    <li><a href="#check">Wissens-Check</a></li>
+  </ul>
+  <button class="nav-menu-btn" type="button" aria-label="Menü" aria-controls="ns-drawer" aria-expanded="false">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+  </button>
+</nav>
+<dialog class="ns-drawer" id="ns-drawer" aria-label="Navigation">
+  <button class="ns-drawer-close" type="button" aria-label="Menü schließen" autofocus>✕</button>
+  <div class="ns-drawer-label">{{MARKE}} — Navigation</div>
+  <nav>
+    <a href="index.html">← Zur Übersicht</a>
+    <a href="#steckbrief">01 · Steckbrief</a>
+    <a href="#wirkung">02 · Wirkung</a>
+    <a href="#anwendung">03 · Anwendung</a>
+    <a href="#check">04 · Wissens-Check</a>
+  </nav>
+</dialog>
+
+<main class="container">
+  <header class="hero">
+    <div class="ns-scanner" aria-hidden="true"></div>
+    <p class="hero-eyebrow">// {{BEREICH}}</p>
+    <h1>{{TITEL}}<br><em>{{UNTERTITEL}}</em></h1>
+    <p>{{BESCHREIBUNG}}</p>
+    <div class="hero-stats">
+      <div class="hero-stat-item"><div class="hero-stat-num">…<span> min</span></div><div class="hero-stat-desc">Wirkeintritt i. v.</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-num">…<span> h</span></div><div class="hero-stat-desc">Halbwertszeit</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-num">…</div><div class="hero-stat-desc">Applikationswege</div></div>
+    </div>
+  </header>
+
+  <section class="section reveal" id="steckbrief" aria-labelledby="h-steckbrief">
+    <div class="section-label">01 — Steckbrief</div>
+    <h2 class="section-title" id="h-steckbrief">Auf einen Blick</h2>
+    <dl class="ns-steckbrief">
+      <div><dt>Wirkstoffgruppe</dt><dd>…</dd></div>
+      <div><dt>Handelsnamen</dt><dd>…</dd></div>
+      <div><dt>Darreichung</dt><dd>… mg/ml</dd></div>
+      <div><dt>Applikation</dt><dd>i. v. · i. m. · nasal · …</dd></div>
+      <div class="ns-voll"><dt>Indikationen</dt><dd>…</dd></div>
+      <div class="ns-voll"><dt>Kontraindikationen</dt><dd>…</dd></div>
+    </dl>
+  </section>
+
+  <section class="section reveal" id="wirkung" aria-labelledby="h-wirkung">
+    <div class="section-label">02 — Wirkung</div>
+    <h2 class="section-title" id="h-wirkung">Wirkmechanismus</h2>
+    <p class="section-intro">Wie der Wirkstoff wirkt, mit <span class="term" data-tooltip="Rezeptor: Kurze Erklärung des Rezeptors oder Zielmoleküls.">Fachbegriffen</span> erklärt.</p>
+    <div class="grid-3">
+      <div class="card card-accent"><h3 class="ns-step-title">Hauptwirkung</h3><p>…</p></div>
+      <div class="card card-warning"><h3 class="ns-step-title">Nebenwirkungen</h3><p>…</p></div>
+      <div class="card card-error"><h3 class="ns-step-title">Wechselwirkungen</h3><p>…</p></div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="anwendung" aria-labelledby="h-anwendung">
+    <div class="section-label">03 — Anwendung</div>
+    <h2 class="section-title" id="h-anwendung">Dosierung und Gabe</h2>
+    <div class="grid-2">
+      <div class="ns-dosis">
+        <div class="ns-dosis-titel">Dosierung laut Algorithmus / SAA</div>
+        <div class="ns-table-wrap"><table class="ns-table"><thead><tr><th>Indikation</th><th>Dosis</th><th>Wiederholung</th></tr></thead>
+          <tbody><tr><td>…</td><td>… mg</td><td>…</td></tr><tr><td>…</td><td>… mg/kg KG</td><td>…</td></tr></tbody></table></div>
+      </div>
+      <div style="display:grid;gap:var(--space-4);align-content:start">
+        <div class="alert alert-error" role="note"><span class="alert-icon" aria-hidden="true">✕</span><div class="alert-body"><span class="alert-title">Achtung</span><span class="alert-desc">Wichtigste Gefahr bei der Gabe.</span></div></div>
+        <div class="alert alert-info" role="note"><span class="alert-icon" aria-hidden="true">ℹ</span><div class="alert-body"><span class="alert-title">Hinweis</span><span class="alert-desc">Immer die aktuell gültigen Vorgaben des eigenen Rettungsdienstbereichs (SAA/BPR) beachten.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="check" aria-labelledby="h-check">
+    <div class="section-label">04 — Wissens-Check</div>
+    <h2 class="section-title" id="h-check">Teste dich selbst</h2>
+    <div class="grid-2">
+      <div class="ns-quiz">
+        <p class="ns-quiz-frage">Zu welcher Wirkstoffgruppe gehört {{TITEL}}?</p>
+        <div class="ns-quiz-optionen">
+          <button class="ns-quiz-option" type="button" data-richtig>Richtige Gruppe</button>
+          <button class="ns-quiz-option" type="button">Falsche Gruppe</button>
+          <button class="ns-quiz-option" type="button">Falsche Gruppe</button>
+        </div>
+        <p class="ns-quiz-erklaerung" hidden>Erklärung.</p>
+      </div>
+      <div>
+        <h3 class="sub-label">Quellen</h3>
+        <ol class="ns-quellen">
+          <li>Fachinformation {{TITEL}} (Hersteller, Stand). <a href="https://example.org">Link</a></li>
+          <li>SAA/BPR des Rettungsdienstbereichs.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ns-footer">
+  <div class="container ns-footer-inner">
+    <div>
+      <a class="ns-logo" href="index.html"><span class="ns-logo-text">{{MARKE_1}}<span> {{MARKE_2}}</span></span></a>
+      <div class="ns-footer-meta">{{TITEL}} · Stand {{STAND}}</div>
+    </div>
+    <div class="ns-footer-tags"><span class="badge badge-teal">{{BEREICH}}</span><span class="badge badge-neutral">Pharmakologie</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

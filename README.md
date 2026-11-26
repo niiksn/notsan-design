@@ -1,12 +1,42 @@
 # NotSan Design
 
-Das gemeinsame Design System der **NotSan Library** (`n-lippitz.de/NotSanLibrary/`) – „Clinical Precision“: Dark Navy, Medical Teal, Libre Baskerville + IBM Plex.
+Das gemeinsame Design System der **NotSan Library** (`n-lippitz.de/NotSanLibrary/`) – „Clinical Precision“: Dark Navy, Medical Teal, Libre Baskerville + IBM Plex. Damit lassen sich **komplette Websites und einzelne Lernseiten** in diesem Stil bauen.
 
-Alle Farben, Schriften, Komponenten, das Logo und das Verhalten (Tooltips, Lightbox, Menü …) liegen hier **an einer Stelle**. Lernseiten binden diese Dateien ein, statt das Design jedes Mal zu kopieren. Eine Änderung hier wirkt auf allen Seiten.
-
-- **Doku mit allen Bausteinen:** [`docs/index.html`](docs/index.html) (lokal öffnen oder über GitHub Pages)
-- **Vorlage für eine neue Lernseite:** [`templates/lernseite.html`](templates/lernseite.html)
+- **Doku mit allen Bausteinen:** [`docs/index.html`](docs/index.html)
+- **Fertige Beispiel-Website:** [`starter/`](starter/) – Ordner kopieren, fertig
+- **Vorlagen:** [`templates/`](templates/) – Startseite, Lernseite, Medikament
 - **Briefing für KI-Assistenten:** [`AGENTS.md`](AGENTS.md)
+
+## Website erstellen (Schnellstart)
+
+Voraussetzung: [Node.js](https://nodejs.org) ab Version 18, keine weiteren Pakete.
+
+```sh
+git clone https://github.com/niiksn/notsan-design.git
+cd notsan-design
+
+# 1. Neue Website (Startseite mit Themenübersicht und Suche)
+node tools/neue-website.mjs --ziel ../MeinProjekt --marke "Rettungs Wiki" --palette jan
+
+# 2. Seiten anlegen und gleich in der Übersicht eintragen
+node tools/neue-seite.mjs --vorlage lernseite  --titel "Herz"       --ziel ../MeinProjekt --gruppe anatomie
+node tools/neue-seite.mjs --vorlage medikament --titel "Adrenalin" --ziel ../MeinProjekt --gruppe medikamente
+```
+
+Danach die Platzhalter-Inhalte der Seiten ersetzen und den Ordner `MeinProjekt` auf den Webserver kopieren (bei LippOS: `SITES_DIR/MeinProjekt` bzw. über „Seiten hochladen“). Die Website ist **eigenständig**: das Design liegt in `assets/design/`, es wird kein CDN gebraucht.
+
+Ohne Kommandozeile: den Ordner [`starter/`](starter/) kopieren und die Beispielseiten anpassen.
+
+| Werkzeug | Optionen |
+|---|---|
+| `tools/neue-website.mjs` | `--ziel` (Pflicht), `--marke` („Erstes Wort“ normal, Rest in Akzentfarbe), `--titel`, `--untertitel`, `--beschreibung`, `--bereich`, `--palette teal\|niklas\|jan`, `--beispiele`, `--cdn`, `--ueberschreiben` |
+| `tools/neue-seite.mjs` | `--titel` (Pflicht), `--vorlage lernseite\|medikament`, `--ziel`, `--datei`, `--gruppe` (Eintrag in `inhalte.js`, unbekannte Gruppe wird angelegt), `--untertitel`, `--beschreibung`, `--bereich`, `--marke`, `--palette`, `--cdn`, `--ueberschreiben` |
+
+`--cdn` verweist statt auf `assets/design/` auf jsDelivr (`@1`). Das funktioniert erst, wenn es im Repo ein Release `v1.x.x` gibt.
+
+### Die Startseite und `inhalte.js`
+
+Die Startseite (`index.html` + `start.js`) baut die Themenübersicht, Brotkrumen und Suche aus `inhalte.js`. Bereiche enthalten Gruppen (oder Lehrjahre), Gruppen enthalten Themen; ein Thema mit `"seite"` wird grün verlinkt, ohne `"seite"` als „folgt noch“ angezeigt. `werkzeuge` erscheinen als Links im Fuß. LippOS liest dieselbe Datei für die Themenleiste der NotSan Library.
 
 ## Einbinden
 
@@ -24,6 +54,8 @@ Alle Farben, Schriften, Komponenten, das Logo und das Verhalten (Tooltips, Light
 | `dist/tokens.json` | die Variablen maschinenlesbar |
 | `dist/notsan.js` | Tooltips (`.term`), Lightbox (`.diagram-wrap`), Scroll-Reveal (`.reveal`), Handy-Menü (`.ns-drawer`), Meldung an LippOS |
 | `assets/` | Favicon und App-Symbol (`logo-mark*.svg`), Textlogo als SVG (`logo*.svg`) |
+
+**Hinweis:** jsDelivr liefert `@1` erst, wenn im Repo ein Release `v1.x.x` angelegt ist (GitHub → Releases → „Draft a new release“). Ohne Release die Dateien aus `dist/` neben die Seite legen (macht `tools/neue-website.mjs` automatisch).
 
 **Versionen:** `@1` = immer die neueste 1.x-Version (Korrekturen und neue Bausteine, nichts bricht). `@1.0.0` = eingefroren. Brechende Änderungen bekommen eine neue Hauptversion (`@2`).
 jsDelivr hält Dateien zwischen; nach einem neuen Release dauert es bis zu 12 Stunden, bis `@1` den neuen Stand liefert (sofort: Purge unter `https://purge.jsdelivr.net/gh/niiksn/notsan-design@1/dist/notsan.css`).
@@ -59,7 +91,8 @@ Größen: `.ns-logo` (Navigation), `.ns-logo-lg`, `.ns-logo-xl` (Startseite). Da
 | Layout | `.container`, `.section`, `.section-label`, `.section-title`, `.section-intro`, `.grid-2`, `.grid-3`, `.grid-auto` |
 | Kopf | `.nav`, `.nav-links`, `.nav-menu-btn` + `<dialog class="ns-drawer">`, `.hero`, `.hero-eyebrow`, `.hero-stats`, `.ns-scanner` |
 | Inhalte | `.card` (`-accent`, `-warning`, `-error`, `-info`), `.info-box`, `.badge` (`-teal`, `-blue`, `-success`, `-warning`, `-error`, `-neutral`), `.alert` (`-info`, `-success`, `-warning`, `-error`, `-accent`) |
-| Medizin | `.stat-card`, `.stat-trend-*`, `.progress-track`/`.progress-fill`, `.topic-tag`, `.ns-tabs`/`.ns-tab`, `.ns-steps`, `.ns-table` |
+| Medizin | `.stat-card`, `.stat-trend-*`, `.progress-track`/`.progress-fill`, `.topic-tag`, `.ns-steps`, `.ns-table`, `.ns-steckbrief`, `.ns-dosis`, `.ns-quellen` |
+| Lernen | `.ns-tabs`/`.ns-tab` + `.ns-tabpanel` (Reiter), `.ns-accordion` (aus `<details>`), `.ns-quiz` (Wissens-Check) |
 | Interaktiv | `.term[data-tooltip="Titel: Text"]`, `.diagram-wrap` + `.diagram-caption`, `.reveal` |
 | Buttons | `.btn` + `-primary`, `-secondary`, `-ghost`, `-danger`, `-success`, `-sm`, `-lg` |
 | Fuß | `.ns-footer`, `.ns-footer-inner`, `.ns-footer-meta`, `.ns-footer-tags` |
@@ -67,6 +100,38 @@ Größen: `.ns-logo` (Navigation), `.ns-logo-lg`, `.ns-logo-xl` (Startseite). Da
 Ältere Namen aus den bestehenden Lernseiten funktionieren weiter: `.badge-gold`/`.badge-red`/`.badge-green`, `.alert-gold`, `.nav-logo`, `.nav-logo-text`, `#ds-tooltip`.
 
 Nach dynamischem Einfügen von Inhalten: `NotSan.refresh()`.
+
+### Reiter
+
+```html
+<div class="ns-tabs" role="tablist" aria-label="Zelltypen">
+  <button class="ns-tab" role="tab" type="button" id="t-ery" aria-selected="true">Erythrozyten</button>
+  <button class="ns-tab" role="tab" type="button" id="t-leu" aria-selected="false">Leukozyten</button>
+</div>
+<div class="ns-tabpanel" role="tabpanel" aria-labelledby="t-ery">…</div>
+<div class="ns-tabpanel" role="tabpanel" aria-labelledby="t-leu" hidden>…</div>
+```
+
+### Wissens-Check
+
+```html
+<div class="ns-quiz">
+  <p class="ns-quiz-frage">Welche Zellen haben keinen Kern?</p>
+  <div class="ns-quiz-optionen">
+    <button class="ns-quiz-option" type="button" data-richtig>Erythrozyten</button>
+    <button class="ns-quiz-option" type="button">Lymphozyten</button>
+  </div>
+  <p class="ns-quiz-erklaerung" hidden>Warum …</p>
+</div>
+```
+
+### Aufklappbar
+
+```html
+<div class="ns-accordion" role="group" aria-label="Häufige Fragen">
+  <details><summary>Frage?</summary><div class="ns-accordion-inhalt"><p>Antwort.</p></div></details>
+</div>
+```
 
 ## Regeln
 
@@ -86,10 +151,10 @@ Nach dynamischem Einfügen von Inhalten: `NotSan.refresh()`.
 
 ## Weiterentwickeln
 
-Quellen liegen in `src/`, gebaut wird ohne Abhängigkeiten:
+Quellen liegen in `src/` (Design) und `templates/` (Seiten), gebaut wird ohne Abhängigkeiten:
 
 ```sh
-node tools/build.mjs        # schreibt dist/
+node tools/build.mjs        # schreibt dist/ und erzeugt starter/ neu
 ```
 
 Danach Version in `package.json` erhöhen, `CHANGELOG.md` ergänzen, committen, taggen (`git tag v1.1.0 && git push --tags`).

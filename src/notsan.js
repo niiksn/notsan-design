@@ -220,6 +220,99 @@
     });
   }
 
+
+  /* ---------------- Reiter (.ns-tabs) ----------------
+     <div class="ns-tabs" role="tablist" aria-label="…">
+       <button class="ns-tab" role="tab" id="t-a" aria-selected="true" type="button">A</button> …
+     </div>
+     <div class="ns-tabpanel" role="tabpanel" aria-labelledby="t-a" tabindex="0">…</div>
+     <div class="ns-tabpanel" role="tabpanel" aria-labelledby="t-b" hidden>…</div>
+     Auswahl folgt dem Fokus (Pfeiltasten, Pos1/Ende); verborgene Panels sind mit Strg+F auffindbar. */
+  function wireTabs(scope) {
+    (scope || doc).querySelectorAll('.ns-tabs[role="tablist"]').forEach(function (liste) {
+      if (liste.dataset.nsWired) return;
+      liste.dataset.nsWired = '1';
+      var tabs = Array.prototype.slice.call(liste.querySelectorAll('[role="tab"]'));
+      function panelVon(tab) { return tab.id ? doc.querySelector('[role="tabpanel"][aria-labelledby="' + tab.id + '"]') : null; }
+      function waehle(tab, fokus) {
+        tabs.forEach(function (t) {
+          var an = t === tab;
+          t.setAttribute('aria-selected', String(an));
+          t.tabIndex = an ? 0 : -1;
+          var p = panelVon(t);
+          if (!p) return;
+          if (an) { p.hidden = false; p.removeAttribute('hidden'); if (!p.querySelector('a, button, input, select, textarea, [tabindex]')) p.tabIndex = 0; }
+          else { p.hidden = 'until-found'; p.removeAttribute('tabindex'); }
+        });
+        if (fokus) tab.focus();
+      }
+      var start = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+      if (start) waehle(start, false);
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { waehle(t, false); });
+        t.addEventListener('keydown', function (e) {
+          var ziel = null;
+          if (e.key === 'ArrowRight') ziel = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') ziel = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') ziel = tabs[0];
+          else if (e.key === 'End') ziel = tabs[tabs.length - 1];
+          if (ziel) { e.preventDefault(); waehle(ziel, true); }
+        });
+        var p = panelVon(t);
+        // Suche im Browser (Strg+F) findet Text in einem verborgenen Panel: passenden Reiter auswählen
+        if (p) p.addEventListener('beforematch', function () { waehle(t, false); });
+      });
+    });
+  }
+
+  /* ---------------- Wissens-Check (.ns-quiz) ----------------
+     <div class="ns-quiz">
+       <p class="ns-quiz-frage">Frage?</p>
+       <div class="ns-quiz-optionen">
+         <button class="ns-quiz-option" type="button" data-richtig>Richtige Antwort</button>
+         <button class="ns-quiz-option" type="button">Falsche Antwort</button>
+       </div>
+       <p class="ns-quiz-erklaerung" hidden>Erklärung, warum.</p>
+     </div> */
+  function wireQuiz(scope) {
+    (scope || doc).querySelectorAll('.ns-quiz').forEach(function (q) {
+      if (q.dataset.nsWired) return;
+      q.dataset.nsWired = '1';
+      var optionen = Array.prototype.slice.call(q.querySelectorAll('.ns-quiz-option'));
+      var erkl = q.querySelector('.ns-quiz-erklaerung');
+      var ergebnis = q.querySelector('.ns-quiz-ergebnis');
+      if (!ergebnis) {
+        ergebnis = el('p', { class: 'ns-quiz-ergebnis', role: 'status' });
+        (erkl || q.querySelector('.ns-quiz-optionen')).insertAdjacentElement(erkl ? 'beforebegin' : 'afterend', ergebnis);
+      }
+      var neu = el('button', { type: 'button', class: 'btn btn-ghost btn-sm ns-quiz-neu', hidden: '' }, 'Nochmal versuchen');
+      q.appendChild(neu);
+      function zurueck() {
+        optionen.forEach(function (o) { o.disabled = false; o.classList.remove('ns-richtig', 'ns-falsch'); o.removeAttribute('aria-describedby'); });
+        ergebnis.textContent = ''; ergebnis.className = 'ns-quiz-ergebnis';
+        if (erkl) erkl.hidden = true;
+        neu.hidden = true;
+        if (optionen[0]) optionen[0].focus();
+      }
+      optionen.forEach(function (o) {
+        o.addEventListener('click', function () {
+          var ok = o.hasAttribute('data-richtig');
+          optionen.forEach(function (x) {
+            x.disabled = true;
+            if (x.hasAttribute('data-richtig')) x.classList.add('ns-richtig');
+          });
+          if (!ok) o.classList.add('ns-falsch');
+          ergebnis.textContent = ok ? '✓ Richtig!' : '✕ Leider falsch – die richtige Antwort ist markiert.';
+          ergebnis.className = 'ns-quiz-ergebnis ' + (ok ? 'richtig' : 'falsch');
+          if (erkl) erkl.hidden = false;
+          neu.hidden = false;
+          neu.focus();
+        });
+      });
+      neu.addEventListener('click', zurueck);
+    });
+  }
+
   /* ---------------- LippOS-Brücke ----------------
      Läuft die Seite im LippOS-Fenster (iframe), meldet sie Titel und Pfad,
      damit LippOS Fenstertitel und Seitenliste aktualisieren kann.
@@ -243,6 +336,8 @@
     wireDiagrams(scope);
     wireReveal(scope);
     wireDrawers(scope);
+    wireTabs(scope);
+    wireQuiz(scope);
   }
 
   window.NotSan = { version: '1.0.0', refresh: refresh, showTooltip: showTip, hideTooltip: unpin };

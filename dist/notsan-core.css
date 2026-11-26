@@ -1,4 +1,4 @@
-/*! NotSan Design 1.0.0 – ohne Webfonts – https://github.com/niiksn/notsan-design */
+/*! NotSan Design 1.1.0 – ohne Webfonts – https://github.com/niiksn/notsan-design */
 /* ==================================================================
    NotSan Design — Tokens (einzige Quelle der Wahrheit)
    Theme: Clinical Precision · Dark Navy + Medical Teal
@@ -292,6 +292,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   ::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 99px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dim); }
 }
+
+/* hidden muss gegen display-Regeln von Komponenten gewinnen (until-found bleibt für die Seitensuche erhalten) */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* Nur für Screenreader sichtbar */
 .sr-only {
@@ -830,9 +833,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .topic-tag:hover, .topic-tag.active, .topic-tag[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-accent-glow); }
 
-/* Reiter (z. B. Zelltypen) */
-.ns-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-6); flex-wrap: wrap; }
+/* Reiter (z. B. Zelltypen) – Markup siehe README, Verhalten in notsan.js.
+   Auswahl nicht nur über Farbe: ausgewählter Reiter bekommt zusätzlich eine Unterstreichung. */
+.ns-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-6); overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; }
 .ns-tab {
+  position: relative;
+  flex: 0 0 auto;
   padding: var(--space-2) var(--space-5);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
@@ -840,10 +846,128 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   cursor: pointer;
+  white-space: nowrap;
   transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
 }
 .ns-tab:hover { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-accent-glow); }
-.ns-tab[aria-selected="true"] { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); font-weight: 500; }
+.ns-tab[aria-selected="true"] { color: var(--color-accent); border-color: var(--color-accent); background: var(--color-accent-glow); }
+.ns-tab[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  inset: auto 25% -6px;
+  border-block-end: 2px solid var(--color-accent);
+  border-radius: 2px;
+}
+/* Kein Innenabstand/Rahmen am Panel selbst (hidden="until-found" würde sonst einen leeren Streifen zeigen) */
+.ns-tabpanel:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: var(--radius-md); }
+
+/* Aufklappbare Abschnitte (FAQ, „Mehr dazu“) aus <details> */
+.ns-accordion { display: flex; flex-direction: column; gap: var(--space-3); }
+.ns-accordion details {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.ns-accordion details[open] { border-color: var(--color-border-strong); }
+.ns-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  border-radius: var(--radius-lg);
+}
+.ns-accordion summary::-webkit-details-marker { display: none; }
+.ns-accordion summary::before {
+  content: '';
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  flex-shrink: 0;
+  background-color: var(--color-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+.ns-accordion details[open] > summary::before { rotate: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .ns-accordion summary::before { transition: rotate var(--duration-normal) var(--ease-out); }
+}
+.ns-accordion summary:hover { color: var(--color-accent); }
+.ns-accordion-inhalt { padding: 0 var(--space-5) var(--space-5) calc(var(--space-5) + 0.9em + var(--space-3)); color: var(--color-text-secondary); }
+.ns-accordion-inhalt > * + * { margin-top: var(--space-3); }
+
+/* Steckbrief (z. B. Medikament): Begriff – Wert */
+.ns-steckbrief { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--space-3); }
+.ns-steckbrief > div {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+}
+.ns-steckbrief dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-label);
+  margin-bottom: var(--space-2);
+}
+.ns-steckbrief dd { color: var(--color-text-primary); }
+.ns-steckbrief .ns-voll { grid-column: 1 / -1; }
+
+/* Dosierungs-/Merkkasten mit Akzentrand */
+.ns-dosis {
+  border: 1px solid var(--color-border-accent);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  padding: var(--space-5);
+}
+.ns-dosis-titel { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-3); }
+
+/* Wissens-Check (Quiz) – Verhalten in notsan.js */
+.ns-quiz {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+.ns-quiz-frage { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-5); max-width: none; }
+.ns-quiz-optionen { display: grid; gap: var(--space-3); }
+.ns-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.ns-quiz-option:hover:not(:disabled) { border-color: var(--color-accent); color: var(--color-text-primary); }
+.ns-quiz-option::before { content: ''; flex: 0 0 auto; width: 1.4em; text-align: center; font-family: var(--font-mono); }
+.ns-quiz-option:disabled { cursor: default; }
+.ns-quiz-option.ns-richtig { border-color: var(--color-success); background: rgba(34, 192, 138, 0.1); color: var(--color-text-primary); }
+.ns-quiz-option.ns-richtig::before { content: '✓'; color: var(--color-success); }
+.ns-quiz-option.ns-falsch { border-color: var(--color-error); background: rgba(224, 80, 112, 0.1); color: var(--color-text-primary); }
+.ns-quiz-option.ns-falsch::before { content: '✕'; color: var(--color-error); }
+.ns-quiz-ergebnis { margin-top: var(--space-4); font-size: var(--text-sm); font-weight: 500; max-width: none; }
+.ns-quiz-ergebnis.richtig { color: var(--color-success); }
+.ns-quiz-ergebnis.falsch { color: var(--color-error); }
+.ns-quiz-erklaerung { margin-top: var(--space-3); font-size: var(--text-sm); }
+.ns-quiz-neu { margin-top: var(--space-4); }
+
+/* Quellenangaben */
+.ns-quellen { list-style: decimal; padding-left: var(--space-5); font-size: var(--text-xs); color: var(--color-text-muted); display: grid; gap: var(--space-2); align-content: start; }
+.ns-quellen a { color: var(--color-text-secondary); text-decoration: underline; text-decoration-color: var(--color-border-strong); }
+.ns-quellen a:hover { color: var(--color-accent); }
 
 /* Nummerierter Ablauf (z. B. Gerinnung, Schritte einer Maßnahme) */
 .ns-steps { list-style: none; display: flex; flex-direction: column; position: relative; padding-left: var(--space-8); counter-reset: ns-step; }

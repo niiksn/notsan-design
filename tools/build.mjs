@@ -25,3 +25,21 @@ const json = { name: 'NotSan Design', version: pkg.version, standard: block(':ro
 await writeFile(new URL('dist/tokens.json', root), JSON.stringify(json, null, 2) + '\n');
 for (const f of ['logo.svg', 'logo-mark.svg', 'favicon.svg']) await copyFile(new URL('assets/' + f, root), new URL('dist/' + f, root));
 console.log('dist/ gebaut – Version', pkg.version);
+
+// starter/: fertige Beispiel-Website (eigenständig, ohne CDN) aus den Vorlagen
+const { rm } = await import('node:fs/promises');
+const { neueWebsite } = await import('./neue-website.mjs');
+await rm(new URL('starter/', root), { recursive: true, force: true });
+await neueWebsite({ ziel: new URL('starter/', root).pathname, beispiele: true, ueberschreiben: true });
+await writeFile(new URL('starter/LIESMICH.md', root), `# Starter-Website (NotSan Design ${pkg.version})
+
+Fertige, eigenständige Website im NotSan-Design – den ganzen Ordner auf den Webserver kopieren (z. B. nach \`SITES_DIR/MeinProjekt\`).
+
+- \`index.html\` – Startseite mit Themenübersicht und Suche (liest \`inhalte.js\`)
+- \`beispielthema.html\`, \`beispielmedikament.html\` – Beispielseiten aus den Vorlagen
+- \`assets/design/\` – Design (CSS, JS, Favicon), Kopie aus \`dist/\`
+
+Wird automatisch von \`node tools/build.mjs\` erzeugt – Änderungen hier gehen beim nächsten Bauen verloren.
+Eigene Website: \`node tools/neue-website.mjs --ziel ../MeinProjekt --marke "Mein Projekt"\`.
+`);
+console.log('starter/ gebaut');
