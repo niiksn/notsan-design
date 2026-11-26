@@ -23,7 +23,7 @@ Alle Farben, Schriften, Komponenten, das Logo und das Verhalten (Tooltips, Light
 | `dist/tokens.css` | nur die CSS-Variablen (inkl. Paletten) |
 | `dist/tokens.json` | die Variablen maschinenlesbar |
 | `dist/notsan.js` | Tooltips (`.term`), Lightbox (`.diagram-wrap`), Scroll-Reveal (`.reveal`), Handy-Menü (`.ns-drawer`), Meldung an LippOS |
-| `assets/` | Logo, Logo-Zeichen, Favicon – je Palette (`-niklas`, `-jan`) |
+| `assets/` | Favicon und App-Symbol (`logo-mark*.svg`), Textlogo als SVG (`logo*.svg`) |
 
 **Versionen:** `@1` = immer die neueste 1.x-Version (Korrekturen und neue Bausteine, nichts bricht). `@1.0.0` = eingefroren. Brechende Änderungen bekommen eine neue Hauptversion (`@2`).
 jsDelivr hält Dateien zwischen; nach einem neuen Release dauert es bis zu 12 Stunden, bis `@1` den neuen Stand liefert (sofort: Purge unter `https://purge.jsdelivr.net/gh/niiksn/notsan-design@1/dist/notsan.css`).
@@ -42,16 +42,15 @@ Standard ist **Teal**. Zwei Alternativen werden nur beim Erstellen einer Seite g
 
 ## Logo
 
-Kreuz (Notfallmedizin) über aufgeschlagenem Buch (Library) in einer abgerundeten Kachel. Inline als SVG übernimmt es automatisch die Akzentfarbe der Palette:
+Das Logo ist ein **reines Textlogo**: „NotSan“ in IBM Plex Sans 500, „Library“ in der Akzentfarbe der Palette. Kein Bildzeichen in Navigation, Kopf oder Fuß.
 
 ```html
 <a class="ns-logo" href="index.html" aria-label="NotSan Library – Startseite">
-  <svg class="ns-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" stroke-width="2"/><path class="ns-cross" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/><path class="ns-book" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/></svg>
   <span class="ns-logo-text">NotSan<span> Library</span></span>
 </a>
 ```
 
-Größen: `.ns-logo` (Navigation), `.ns-logo-lg`, `.ns-logo-xl` (Startseite, gestapelt). Unter 24 px das Favicon verwenden.
+Größen: `.ns-logo` (Navigation), `.ns-logo-lg`, `.ns-logo-xl` (Startseite). Das Zeichen (Kreuz über offenem Buch, `assets/favicon.svg`, `assets/logo-mark.svg`) wird nur als Favicon/App-Symbol verwendet.
 
 ## Bausteine (Kurzüberblick)
 

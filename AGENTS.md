@@ -7,7 +7,7 @@ Du erstellst oder überarbeitest Seiten der **NotSan Library** (Lernplattform f�
 - Neue Seite immer aus `templates/lernseite.html` aufbauen. Sie bindet `dist/notsan-core.css` und `dist/notsan.js` per jsDelivr ein (`https://cdn.jsdelivr.net/gh/niiksn/notsan-design@1/dist/…`).
 - **Keine eigenen Kopien** von Tokens oder Standard-Komponenten in die Seite schreiben. Nur seitenspezifisches CSS, und darin Farben/Abstände/Schriften ausschließlich über `var(--…)`.
 - Palette nur am `<html>` setzen: ohne Attribut = Teal (Standard), `data-theme="niklas"` = Lila, `data-theme="jan"` = Gelb. „Verwende Palette Niklas/Jan“ heißt genau das.
-- Logo in der Navigation wie in der Vorlage (inline SVG `.ns-logo-mark` + `.ns-logo-text`), Link auf `index.html`.
+- Logo = nur Text: `<a class="ns-logo" href="index.html"><span class="ns-logo-text">NotSan<span> Library</span></span></a>`. **Kein Bildzeichen** in Navigation, Kopf oder Fuß (das Kreuz-Zeichen ist nur Favicon).
 - Sprache der Oberfläche: Deutsch. `lang="de"`.
 - Bewegung nur unter `@media (prefers-reduced-motion: no-preference)`; ohne Animation muss alles sichtbar im Endzustand stehen.
 - Inhalte per `textContent` einfügen, nie `innerHTML` mit Daten. Keine Inline-Handler (`onclick=`) in neuen Seiten – `addEventListener` verwenden.
