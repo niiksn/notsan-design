@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Vorlage für eine neue Lernseite der NotSan Library.
+     Palette wählen: data-theme weglassen (Teal) oder "niklas" (Lila) / "jan" (Gelb). -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THEMA — NotSan Library</title>
+  <meta name="description" content="Kurzbeschreibung des Themas für die NotSan-Ausbildung.">
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/niiksn/notsan-design@1/dist/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/niiksn/notsan-design@1/dist/notsan-core.css">
+  <script src="https://cdn.jsdelivr.net/gh/niiksn/notsan-design@1/dist/notsan.js" defer></script>
+  <style>
+    /* Nur seitenspezifische Ergänzungen – Farben/Abstände immer über var(--…) */
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <a class="ns-logo" href="index.html" aria-label="NotSan Library – Startseite">
+    <svg class="ns-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" stroke-width="2"/><path class="ns-cross" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/><path class="ns-book" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/></svg>
+    <span class="ns-logo-text">NotSan<span> Library</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#abschnitt-1">Abschnitt 1</a></li>
+    <li><a href="#abschnitt-2">Abschnitt 2</a></li>
+  </ul>
+  <button class="nav-menu-btn" type="button" aria-label="Menü" aria-controls="ns-drawer" aria-expanded="false">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+  </button>
+</nav>
+
+<dialog class="ns-drawer" id="ns-drawer" aria-label="Navigation">
+  <button class="ns-drawer-close" type="button" aria-label="Menü schließen" autofocus>✕</button>
+  <div class="ns-drawer-label">NotSan Library — Navigation</div>
+  <nav>
+    <a href="index.html">← Zur Übersicht</a>
+    <a href="#abschnitt-1">01 · Abschnitt 1</a>
+    <a href="#abschnitt-2">02 · Abschnitt 2</a>
+  </nav>
+</dialog>
+
+<main class="container">
+  <header class="hero">
+    <div class="ns-scanner" aria-hidden="true"></div>
+    <p class="hero-eyebrow">// Anatomie &amp; Physiologie</p>
+    <h1>Titel des Themas —<br><em>prägnanter Untertitel.</em></h1>
+    <p>Einleitung: worum es geht und warum es für den Rettungsdienst wichtig ist.</p>
+    <div class="hero-stats">
+      <div class="hero-stat-item"><div class="hero-stat-num">5<span>–6 L</span></div><div class="hero-stat-desc">Kennzahl</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-num">120<span> d</span></div><div class="hero-stat-desc">Kennzahl</div></div>
+    </div>
+  </header>
+
+  <section class="section reveal" id="abschnitt-1">
+    <div class="section-label">01 — Abschnitt</div>
+    <h2 class="section-title">Überschrift</h2>
+    <p class="section-intro">Fließtext mit einem <span class="term" data-tooltip="Fachbegriff: Kurze Erklärung in 2–3 Sätzen.">Fachbegriff</span>.</p>
+    <div class="grid-auto">
+      <div class="card card-accent"><span class="badge badge-teal">Merke</span><h3 class="ns-step-title" style="margin-top:var(--space-3)">Karte</h3><p>Inhalt.</p></div>
+      <div class="card"><h3 class="ns-step-title">Karte</h3><p>Inhalt.</p></div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="abschnitt-2">
+    <div class="section-label">02 — Abschnitt</div>
+    <h2 class="section-title">Ablauf</h2>
+    <ol class="ns-steps">
+      <li><div class="ns-step-title">Schritt</div><div class="ns-step-body">Beschreibung.</div></li>
+      <li><div class="ns-step-title">Schritt</div><div class="ns-step-body">Beschreibung.</div></li>
+    </ol>
+    <div class="alert alert-warning" role="note" style="margin-top:var(--space-6)">
+      <span class="alert-icon" aria-hidden="true">⚠</span>
+      <div class="alert-body"><span class="alert-title">Klinischer Hinweis</span><span class="alert-desc">Warnhinweis.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ns-footer">
+  <div class="container ns-footer-inner">
+    <div>
+      <a class="ns-logo" href="index.html"><span class="ns-logo-text">NotSan<span> Library</span></span></a>
+      <div class="ns-footer-meta">THEMA · Stand MONAT JAHR</div>
+    </div>
+    <div class="ns-footer-tags"><span class="badge badge-teal">Fachgebiet</span><span class="badge badge-neutral">NotSan Ausbildung</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

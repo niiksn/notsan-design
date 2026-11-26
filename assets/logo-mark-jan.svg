@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NotSan Library">
+  <title>NotSan Library</title>
+  <rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" fill="#1a160a" stroke="#f5c400" stroke-width="2"/>
+  <path class="ns-cross" fill="#f5c400" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/>
+  <path class="ns-book" fill="rgba(245,196,0,0.16)" stroke="#f5c400" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" role="img" aria-label="NotSan Library">
+  <title>NotSan Library</title>
+  <rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" fill="#130f24" stroke="#9b6dff" stroke-width="2"/>
+  <path class="ns-cross" fill="#9b6dff" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/>
+  <path class="ns-book" fill="rgba(155,109,255,0.16)" stroke="#9b6dff" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/>
+  <text x="80" y="42" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="30" font-weight="500" letter-spacing="-0.6" fill="#e8f0fa">NotSan<tspan fill="#9b6dff"> Library</tspan></text>
+</svg>

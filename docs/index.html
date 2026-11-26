@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotSan Design — Design System der NotSan Library</title>
+  <meta name="description" content="Tokens, Komponenten, Logo und Regeln der NotSan Library (Clinical Precision).">
+  <link rel="icon" href="../dist/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="../dist/notsan-core.css">
+  <script src="../dist/notsan.js" defer></script>
+  <style>
+    /* Nur für diese Doku-Seite */
+    .ds-block { padding-block: var(--space-8); border-bottom: 1px solid var(--color-border); scroll-margin-top: calc(var(--nav-height) + var(--space-4)); }
+    .ds-block:last-of-type { border-bottom: none; }
+    .ds-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin-bottom: var(--space-6); }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
+    .swatch { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); }
+    .swatch-color { height: 64px; }
+    .swatch-info { padding: var(--space-3); background: var(--color-bg-elevated); }
+    .swatch-name { font-size: var(--text-xs); font-weight: 500; color: var(--color-text-primary); }
+    .swatch-value { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); }
+    .type-row { display: flex; align-items: baseline; gap: var(--space-5); padding-block: var(--space-4); border-bottom: 1px solid var(--color-border); }
+    .type-meta { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); min-width: 110px; }
+    .code {
+      display: block; white-space: pre; overflow-x: auto;
+      background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+      padding: var(--space-4); font-size: var(--text-xs); color: var(--color-text-accent); line-height: 1.7; margin-bottom: var(--space-5);
+    }
+    .palette { border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg); margin-bottom: var(--space-5); }
+    .palette-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--color-bg-elevated); border-bottom: 1px solid var(--color-border); }
+    .palette-body { padding: var(--space-5); background: var(--color-bg-subtle); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .logo-stage { display: flex; flex-wrap: wrap; gap: var(--space-7); align-items: center; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg-elevated); margin-bottom: var(--space-5); }
+    .anim-demo { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+    .anim-dot { width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent); opacity: .8; }
+    .anim-ring { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--color-accent); border-top-color: transparent; }
+    @media (max-width: 768px) { .type-row { flex-direction: column; gap: var(--space-2); } }
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <a class="ns-logo" href="#top" aria-label="NotSan Design – nach oben">
+    <svg class="ns-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" stroke-width="2"/><path class="ns-cross" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/><path class="ns-book" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/></svg>
+    <span class="ns-logo-text">NotSan<span> Design</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#einbinden">Einbinden</a></li>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#farben">Farben</a></li>
+    <li><a href="#typo">Typografie</a></li>
+    <li><a href="#komponenten">Komponenten</a></li>
+    <li><a href="#medizin">Medizin-UI</a></li>
+    <li><a href="#tooltips">Tooltips &amp; Grafiken</a></li>
+  </ul>
+  <button class="nav-menu-btn" type="button" aria-label="Menü" aria-controls="ns-drawer" aria-expanded="false">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+  </button>
+</nav>
+<dialog class="ns-drawer" id="ns-drawer" aria-label="Navigation">
+  <button class="ns-drawer-close" type="button" aria-label="Menü schließen" autofocus>✕</button>
+  <div class="ns-drawer-label">NotSan Design</div>
+  <nav>
+    <a href="#einbinden">Einbinden</a><a href="#logo">Logo</a><a href="#farben">Farben &amp; Paletten</a><a href="#typo">Typografie</a>
+    <a href="#komponenten">Komponenten</a><a href="#medizin">Medizin-UI</a><a href="#tooltips">Tooltips &amp; Grafiken</a><a href="#animation">Animationen</a>
+  </nav>
+</dialog>
+
+<main class="container" id="top">
+  <header class="hero stagger">
+    <div class="ns-scanner" aria-hidden="true"></div>
+    <p class="hero-eyebrow">// Design System — NotSan Library · v1</p>
+    <h1>Clinical Precision.<br><em>Ein Design für alle Seiten.</em></h1>
+    <p>Alle Farben, Schriften, Komponenten, das Logo und das Verhalten der NotSan Library an einer Stelle. Einbinden statt kopieren: Jede Lernseite lädt dieselben zwei Dateien und sieht damit automatisch gleich aus.</p>
+    <div class="hero-stats">
+      <div class="hero-stat-item"><div class="hero-stat-num">3</div><div class="hero-stat-desc">Paletten</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-num">3</div><div class="hero-stat-desc">Schriftfamilien</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-num">20<span>+</span></div><div class="hero-stat-desc">Komponenten</div></div>
+      <div class="hero-stat-item"><div class="hero-stat-num">2</div><div class="hero-stat-desc">Dateien zum Einbinden</div></div>
+    </div>
+  </header>
+
+  <section class="ds-block" id="einbinden">
+    <div class="section-label">00 — Einbinden</div>
+    <h2 class="section-title">Zwei Zeilen im &lt;head&gt;</h2>
+    <p class="section-intro">Über jsDelivr direkt aus diesem GitHub-Repo. <code>@1</code> liefert immer die neueste 1.x-Version – Korrekturen kommen automatisch an, nichts bricht. Für einen eingefrorenen Stand <code>@1.0.0</code> verwenden.</p>
+<code class="code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/niiksn/notsan-design@1/dist/notsan.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/niiksn/notsan-design@1/dist/notsan.js" defer&gt;&lt;/script&gt;
+&lt;link rel="icon" href="https://cdn.jsdelivr.net/gh/niiksn/notsan-design@1/dist/favicon.svg" type="image/svg+xml"&gt;</code>
+    <div class="grid-auto">
+      <div class="card card-static"><span class="badge badge-teal">notsan.css</span><p style="margin-top:var(--space-3)">Tokens + Grundlagen + Komponenten + Animationen, lädt die Webfonts mit.</p></div>
+      <div class="card card-static"><span class="badge badge-neutral">notsan-core.css</span><p style="margin-top:var(--space-3)">Dasselbe ohne Webfonts – wenn die Seite die Fonts selbst per &lt;link&gt; lädt (schneller).</p></div>
+      <div class="card card-static"><span class="badge badge-neutral">tokens.css / tokens.json</span><p style="margin-top:var(--space-3)">Nur die Variablen – für Seiten mit eigenem Layout oder für Werkzeuge.</p></div>
+      <div class="card card-static"><span class="badge badge-blue">notsan.js</span><p style="margin-top:var(--space-3)">Tooltips, Lightbox, Scroll-Reveal, Handy-Menü und die Meldung an LippOS.</p></div>
+    </div>
+  </section>
+
+  <section class="ds-block reveal" id="logo">
+    <div class="section-label">01 — Logo</div>
+    <h2 class="section-title">Kreuz über offenem Buch</h2>
+    <p class="section-intro">Das medizinische Kreuz steht für die Notfallmedizin, das aufgeschlagene Buch für die Library. Inline als SVG eingebunden übernimmt das Logo automatisch die Akzentfarbe der aktiven Palette.</p>
+    <div class="logo-stage">
+      <span class="ns-logo ns-logo-xl">
+        <svg class="ns-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" stroke-width="2"/><path class="ns-cross" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/><path class="ns-book" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/></svg>
+        <span class="ns-logo-text">NotSan<span> Library</span></span>
+      </span>
+      <span class="ns-logo ns-logo-lg">
+        <svg class="ns-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" stroke-width="2"/><path class="ns-cross" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/><path class="ns-book" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/></svg>
+        <span class="ns-logo-text">NotSan<span> Library</span></span>
+      </span>
+      <span class="ns-logo" data-theme="niklas" style="background:var(--color-bg);padding:var(--space-3);border-radius:var(--radius-md)">
+        <svg class="ns-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" stroke-width="2"/><path class="ns-cross" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/><path class="ns-book" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/></svg>
+        <span class="ns-logo-text">NotSan<span> Library</span></span>
+      </span>
+      <span class="ns-logo" data-theme="jan" style="background:var(--color-bg);padding:var(--space-3);border-radius:var(--radius-md)">
+        <svg class="ns-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="ns-tile" x="2" y="2" width="60" height="60" rx="14" stroke-width="2"/><path class="ns-cross" d="M27.5 9h9v8.5h8.5v9h-8.5v8.5h-9v-8.5H19v-9h8.5z"/><path class="ns-book" stroke-width="1.8" stroke-linejoin="round" d="M10 41.5Q21 37 32 42.5V54Q21 48.5 10 53zM54 41.5Q43 37 32 42.5V54Q43 48.5 54 53z"/></svg>
+        <span class="ns-logo-text">NotSan<span> Library</span></span>
+      </span>
+    </div>
+    <p>Dateien: <code>assets/logo.svg</code> (mit Schriftzug), <code>assets/logo-mark.svg</code> (nur Zeichen), <code>assets/favicon.svg</code> (vereinfacht für 16–32 px), jeweils auch als <code>-niklas</code>/<code>-jan</code>. Mindestgröße des Zeichens: 24 px, darunter das Favicon verwenden. Schutzraum: ¼ der Zeichenbreite.</p>
+  </section>
+
+  <section class="ds-block reveal" id="farben">
+    <div class="section-label">02 — Farben &amp; Paletten</div>
+    <h2 class="section-title">Dark Navy + Medical Teal</h2>
+    <p class="sub-label">Hintergründe &amp; Rahmen</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-bg)"></div><div class="swatch-info"><div class="swatch-name">--color-bg</div><div class="swatch-value">#080f1a</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-bg-elevated)"></div><div class="swatch-info"><div class="swatch-name">--color-bg-elevated</div><div class="swatch-value">#0d1626</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-bg-subtle)"></div><div class="swatch-info"><div class="swatch-name">--color-bg-subtle</div><div class="swatch-value">#111e33</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-bg-surface)"></div><div class="swatch-info"><div class="swatch-name">--color-bg-surface</div><div class="swatch-value">#162040</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-border)"></div><div class="swatch-info"><div class="swatch-name">--color-border</div><div class="swatch-value">#1e2f4a</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-border-strong)"></div><div class="swatch-info"><div class="swatch-name">--color-border-strong</div><div class="swatch-value">#263d60</div></div></div>
+    </div>
+    <p class="sub-label">Akzent &amp; Text</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-accent)"></div><div class="swatch-info"><div class="swatch-name">--color-accent</div><div class="swatch-value">#00b4c8</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-accent-bright)"></div><div class="swatch-info"><div class="swatch-name">--color-accent-bright</div><div class="swatch-value">#00d4eb</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-accent-dim)"></div><div class="swatch-info"><div class="swatch-name">--color-accent-dim</div><div class="swatch-value">#006878</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-secondary)"></div><div class="swatch-info"><div class="swatch-name">--color-secondary</div><div class="swatch-value">#4a9eff</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-text-primary)"></div><div class="swatch-info"><div class="swatch-name">--color-text-primary</div><div class="swatch-value">#e8f0fa</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-text-secondary)"></div><div class="swatch-info"><div class="swatch-name">--color-text-secondary</div><div class="swatch-value">#7a9abd</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-text-muted)"></div><div class="swatch-info"><div class="swatch-name">--color-text-muted</div><div class="swatch-value">#5a7d9e</div></div></div>
+    </div>
+    <p class="sub-label">Klinische Status-Farben</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-success)"></div><div class="swatch-info"><div class="swatch-name">Normalbefund</div><div class="swatch-value">--color-success</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-warning)"></div><div class="swatch-info"><div class="swatch-name">Grenzwert</div><div class="swatch-value">--color-warning</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-error)"></div><div class="swatch-info"><div class="swatch-name">Kritisch</div><div class="swatch-value">--color-error</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:var(--color-info)"></div><div class="swatch-info"><div class="swatch-name">Information</div><div class="swatch-value">--color-info</div></div></div>
+    </div>
+
+    <p class="sub-label">Paletten — nur beim Erstellen einer Seite gesetzt</p>
+    <div class="palette">
+      <div class="palette-head"><span class="badge badge-teal">Standard · Teal</span><code>&lt;html lang="de"&gt;</code></div>
+      <div class="palette-body"><button class="btn btn-primary">Primary</button><button class="btn btn-secondary">Secondary</button><span class="badge badge-teal"><span class="badge-dot"></span>Peer Reviewed</span><span class="term" data-tooltip="Beispiel: So sieht ein Fachbegriff aus.">Fachbegriff</span></div>
+    </div>
+    <div class="palette" data-theme="niklas">
+      <div class="palette-head"><span class="badge badge-teal">Niklas · Lila</span><code>&lt;html lang="de" data-theme="niklas"&gt;</code></div>
+      <div class="palette-body"><button class="btn btn-primary">Primary</button><button class="btn btn-secondary">Secondary</button><span class="badge badge-teal"><span class="badge-dot"></span>Peer Reviewed</span><span class="term" data-tooltip="Beispiel: So sieht ein Fachbegriff aus.">Fachbegriff</span></div>
+    </div>
+    <div class="palette" data-theme="jan">
+      <div class="palette-head"><span class="badge badge-teal">Jan · Gelb</span><code>&lt;html lang="de" data-theme="jan"&gt;</code></div>
+      <div class="palette-body"><button class="btn btn-primary">Primary</button><button class="btn btn-secondary">Secondary</button><span class="badge badge-teal"><span class="badge-dot"></span>Normalbefund</span><span class="term" data-tooltip="Beispiel: So sieht ein Fachbegriff aus.">Fachbegriff</span></div>
+    </div>
+  </section>
+
+  <section class="ds-block reveal" id="typo">
+    <div class="section-label">03 — Typografie</div>
+    <div class="grid-3" style="margin-bottom:var(--space-7)">
+      <div class="card card-static"><div class="swatch-value">Display</div><div style="font-family:var(--font-display);font-size:var(--text-2xl)">Libre Baskerville</div><div style="font-family:var(--font-display);font-style:italic;color:var(--color-accent)">Autoritativ &amp; präzise</div></div>
+      <div class="card card-static"><div class="swatch-value">Body</div><div style="font-size:var(--text-2xl)">IBM Plex Sans</div><div style="color:var(--color-text-secondary)">Technisch, lesbar, klar</div></div>
+      <div class="card card-static"><div class="swatch-value">Mono</div><div style="font-family:var(--font-mono);font-size:var(--text-2xl)">IBM Plex Mono</div><div style="font-family:var(--font-mono);color:var(--color-text-secondary)">Werte, ICD-Codes, Labels</div></div>
+    </div>
+    <div class="type-row"><span class="type-meta">h1 · 4xl · 60px</span><span style="font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,var(--text-4xl));line-height:1.1">Diagnose &amp; Therapie</span></div>
+    <div class="type-row"><span class="type-meta">h2 · 3xl · 44px</span><span style="font-family:var(--font-display);font-weight:700;font-size:var(--text-3xl)">Pharmakologie</span></div>
+    <div class="type-row"><span class="type-meta">h3 · 2xl · 32px</span><span style="font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl)">Pathophysiologie</span></div>
+    <div class="type-row"><span class="type-meta">h4 · xl · 25px</span><span style="font-family:var(--font-display);font-weight:700;font-size:var(--text-xl)">Klinische Symptome</span></div>
+    <div class="type-row"><span class="type-meta">md · 17px</span><span style="font-size:var(--text-md)">Lead-Text — Einleitung und Überblick</span></div>
+    <div class="type-row"><span class="type-meta">base · 16px · 300</span><span style="color:var(--color-text-secondary)">Fließtext für Lerninhalte. Zeilenhöhe 1,85, maximal 66 Zeichen pro Zeile.</span></div>
+    <div class="type-row"><span class="type-meta">xs · 13px · Mono</span><span class="sub-label" style="margin:0">ICD-10 · LABEL · OVERLINE</span></div>
+  </section>
+
+  <section class="ds-block reveal" id="komponenten">
+    <div class="section-label">04 — Komponenten</div>
+    <p class="sub-label">Buttons</p>
+    <div class="ds-row">
+      <button class="btn btn-primary">Artikel lesen</button><button class="btn btn-secondary">Fachgebiet</button><button class="btn btn-ghost">Mehr anzeigen</button>
+      <button class="btn btn-danger">Kontraindikation</button><button class="btn btn-success">Normalbefund</button><button class="btn btn-primary btn-sm">Klein</button><button class="btn btn-primary btn-lg">Groß</button><button class="btn btn-secondary" disabled>Gesperrt</button>
+    </div>
+    <p class="sub-label">Badges</p>
+    <div class="ds-row">
+      <span class="badge badge-teal"><span class="badge-dot"></span>Peer Reviewed</span><span class="badge badge-blue"><span class="badge-dot"></span>Leitlinie</span>
+      <span class="badge badge-success"><span class="badge-dot"></span>Normal</span><span class="badge badge-warning"><span class="badge-dot"></span>Grenzwertig</span>
+      <span class="badge badge-error"><span class="badge-dot"></span>Kritisch</span><span class="badge badge-neutral">Entwurf</span>
+    </div>
+    <p class="sub-label">Cards</p>
+    <div class="grid-auto" style="margin-bottom:var(--space-6)">
+      <div class="card"><span class="badge badge-teal">Kardiologie</span><h4 style="font-size:var(--text-lg);margin-block:var(--space-3)">.card</h4><p>Basis-Karte für Themen und Wissensbeiträge.</p></div>
+      <div class="card card-accent"><span class="badge badge-teal">Merke</span><h4 style="font-size:var(--text-lg);margin-block:var(--space-3)">.card-accent</h4><p>Hervorgehobene Inhalte, Randakzent links.</p></div>
+      <div class="card card-warning"><span class="badge badge-warning">Hinweis</span><h4 style="font-size:var(--text-lg);margin-block:var(--space-3)">.card-warning</h4><p>Kontraindikationen und Warnhinweise.</p></div>
+      <div class="info-box"><h4>💡 .info-box</h4><p>Merkkasten mit Akzent-Überschrift.</p></div>
+    </div>
+    <p class="sub-label">Alerts</p>
+    <div style="display:grid;gap:var(--space-3);margin-bottom:var(--space-6)">
+      <div class="alert alert-info" role="note"><span class="alert-icon" aria-hidden="true">ℹ</span><div class="alert-body"><span class="alert-title">Klinischer Hinweis</span><span class="alert-desc">Information auf Basis aktueller Leitlinien.</span></div></div>
+      <div class="alert alert-success" role="note"><span class="alert-icon" aria-hidden="true">✓</span><div class="alert-body"><span class="alert-title">Normalbefund</span><span class="alert-desc">Alle Werte im Referenzbereich.</span></div></div>
+      <div class="alert alert-warning" role="note"><span class="alert-icon" aria-hidden="true">⚠</span><div class="alert-body"><span class="alert-title">Grenzwert</span><span class="alert-desc">Verlaufskontrolle empfohlen.</span></div></div>
+      <div class="alert alert-error" role="note"><span class="alert-icon" aria-hidden="true">✕</span><div class="alert-body"><span class="alert-title">Kontraindikation</span><span class="alert-desc">Nicht verabreichen bei …</span></div></div>
+      <div class="alert alert-accent" role="note"><span class="alert-icon" aria-hidden="true">↑</span><div class="alert-body"><span class="alert-title">.alert-accent</span><span class="alert-desc">Hinweis in der Akzentfarbe der Palette (früher .alert-gold).</span></div></div>
+    </div>
+    <p class="sub-label">Formular</p>
+    <div class="grid-3" style="margin-bottom:var(--space-6)">
+      <div class="form-group"><label class="label" for="f1">Diagnose / ICD-10</label><div class="input-wrapper"><span class="input-icon" aria-hidden="true">⌕</span><input class="input" id="f1" type="text" placeholder="z. B. I21"></div></div>
+      <div class="form-group"><label class="label" for="f2">Befund</label><textarea class="textarea" id="f2" placeholder="Beobachtungen …"></textarea></div>
+      <div class="form-group"><label class="label" for="f3">Fachgebiet</label><select class="select" id="f3"><option>Kardiologie</option><option>Neurologie</option></select></div>
+    </div>
+    <p class="sub-label">Tags, Reiter, Ablauf, Tabelle</p>
+    <div class="ds-row"><button class="topic-tag" aria-pressed="true">Kardiologie</button><button class="topic-tag" aria-pressed="false">Neurologie</button><button class="topic-tag" aria-pressed="false">Pädiatrie</button></div>
+    <div class="ns-tabs" role="tablist"><button class="ns-tab" role="tab" aria-selected="true">Erythrozyten</button><button class="ns-tab" role="tab" aria-selected="false">Leukozyten</button><button class="ns-tab" role="tab" aria-selected="false">Thrombozyten</button></div>
+    <div class="grid-2">
+      <ol class="ns-steps">
+        <li><div class="ns-step-title">Gefäßreaktion</div><div class="ns-step-body">Sofortige Vasokonstriktion.</div></li>
+        <li><div class="ns-step-title">Thrombozytenadhäsion</div><div class="ns-step-body">Über den von-Willebrand-Faktor.</div></li>
+      </ol>
+      <div class="ns-table-wrap"><table class="ns-table"><thead><tr><th>Phase</th><th>Ergebnis</th><th>Zeit</th></tr></thead><tbody><tr><td>Primär</td><td>Weißer Thrombus</td><td>1–3 Min</td></tr><tr><td>Sekundär</td><td>Roter Thrombus</td><td>3–10 Min</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="ds-block reveal" id="medizin">
+    <div class="section-label">05 — Medizin-UI</div>
+    <div class="grid-auto" style="margin-bottom:var(--space-6)">
+      <div class="stat-card"><span class="stat-label">Hämoglobin</span><div><span class="stat-value">12.4</span> <span class="stat-unit">g/dL</span></div><span class="stat-trend stat-trend-down">↓ –0.8</span><span class="stat-ref">Ref: 12–18</span></div>
+      <div class="stat-card" style="border-color:var(--color-error)"><span class="stat-label">Kreatinin</span><div><span class="stat-value" style="color:var(--color-error)">2.1</span> <span class="stat-unit">mg/dL</span></div><span class="stat-trend stat-trend-up">↑ +0.4</span><span class="stat-ref">Ref: 0.7–1.3</span></div>
+      <div class="stat-card"><span class="stat-label">Natrium</span><div><span class="stat-value">138</span> <span class="stat-unit">mmol/L</span></div><span class="stat-trend stat-trend-ok">→ Stabil</span><span class="stat-ref">Ref: 135–145</span></div>
+    </div>
+    <div style="max-width:500px"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)"><span style="font-size:var(--text-sm);color:var(--color-text-secondary)">Lernfortschritt</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-accent)">74%</span></div><div class="progress-track"><div class="progress-fill" style="width:74%"></div></div></div>
+  </section>
+
+  <section class="ds-block reveal" id="tooltips">
+    <div class="section-label">06 — Tooltips &amp; Grafiken</div>
+    <div class="card card-static" style="margin-bottom:var(--space-6)">
+      <p>Der <span class="term" data-tooltip="MAP (Mean Arterial Pressure): Mittlerer arterieller Druck. MAP = DBP + ⅓ · (SBP − DBP). Zielwert im Schock: ≥ 65 mmHg.">MAP</span> ist der wichtigste Perfusionsdruck für die Organe. Bei einem <span class="term" data-tooltip="Kardiogener Schock: Schockform durch primäres Herzversagen (↓ HZV).">kardiogenen Schock</span> fällt das <span class="term" data-tooltip="HZV (Herzzeitvolumen): Schlagvolumen × Herzfrequenz, normal 4–6 l/min.">HZV</span> ab.</p>
+    </div>
+<code class="code">&lt;span class="term" data-tooltip="Titel: Erklärungstext"&gt;Begriff&lt;/span&gt;</code>
+    <figure class="diagram-wrap" style="max-width:600px">
+      <svg viewBox="0 0 480 200" role="img" aria-label="Schockpfad: vermindertes Herzzeitvolumen führt zu Schock, verminderter Sauerstofflieferung und Organversagen" style="font-family:var(--font-mono)">
+        <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#263d60"/></marker><marker id="arr-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e05070"/></marker></defs>
+        <text x="240" y="22" text-anchor="middle" fill="#5a7d9e" font-size="10" letter-spacing="2">SCHOCKPFAD — BEISPIEL</text>
+        <rect x="20" y="80" width="110" height="40" rx="6" fill="#162040" stroke="#263d60"/><text x="75" y="105" text-anchor="middle" fill="#7a9abd" font-size="11">↓ HZV</text>
+        <line x1="130" y1="100" x2="183" y2="100" stroke="#263d60" marker-end="url(#arr)"/>
+        <rect x="185" y="80" width="110" height="40" rx="6" fill="rgba(0,180,200,0.12)" stroke="#00b4c8" stroke-width="1.2"/><text x="240" y="105" text-anchor="middle" fill="#00b4c8" font-size="13">Schock</text>
+        <line x1="295" y1="100" x2="348" y2="100" stroke="#263d60" marker-end="url(#arr)"/>
+        <rect x="350" y="80" width="110" height="40" rx="6" fill="#162040" stroke="#263d60"/><text x="405" y="105" text-anchor="middle" fill="#7a9abd" font-size="11">↓ O₂-Lieferung</text>
+        <line x1="240" y1="120" x2="240" y2="163" stroke="#e05070" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+        <rect x="155" y="165" width="170" height="28" rx="6" fill="rgba(224,80,112,0.1)" stroke="#e05070"/><text x="240" y="183" text-anchor="middle" fill="#e05070" font-size="11">Organversagen</text>
+      </svg>
+      <figcaption class="diagram-caption">Abb. 1 — Vereinfachter Schockpfad · Klick zum Vergrößern</figcaption>
+    </figure>
+  </section>
+
+  <section class="ds-block reveal" id="animation">
+    <div class="section-label">07 — Animationen</div>
+    <p class="section-intro">Zurückhaltend und präzise. Alles Bewegte läuft nur, wenn das Betriebssystem keine reduzierte Bewegung verlangt – sonst steht alles sofort im Endzustand.</p>
+    <div class="grid-auto">
+      <div class="card card-static anim-demo"><div class="anim-ring animate-spin"></div><span class="sub-label" style="margin:0">.animate-spin</span></div>
+      <div class="card card-static anim-demo"><div class="anim-dot animate-pulse"></div><span class="sub-label" style="margin:0">.animate-pulse</span></div>
+      <div class="card card-static anim-demo"><div style="font-family:var(--font-mono);color:var(--color-accent)">_<span class="animate-blink">█</span></div><span class="sub-label" style="margin:0">.animate-blink</span></div>
+      <div class="card card-static anim-demo"><div class="reveal visible" style="font-family:var(--font-display);font-size:var(--text-2xl)">Aa</div><span class="sub-label" style="margin:0">.reveal</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ns-footer">
+  <div class="container ns-footer-inner">
+    <div>
+      <span class="ns-logo"><span class="ns-logo-text">NotSan<span> Design</span></span></span>
+      <div class="ns-footer-meta">Design System der NotSan Library · github.com/niiksn/notsan-design</div>
+    </div>
+    <div class="ns-footer-tags"><span class="badge badge-teal">v1</span><span class="badge badge-neutral">Clinical Precision</span></div>
+  </div>
+</footer>
+</body>
+</html>
